@@ -1,28 +1,16 @@
-"use client";
-
-import { useState } from "react";
-import Preloader from "./components/Preloader";
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import Projects from "./components/Projects";
-import Services from "./components/Services";
-import Contact from "./components/Contact";
-import HireMe from "./components/HireMe";
-import Footer from "./components/Footer";
+import Hero from "../components/Hero";
+import FeaturedProjects from "../components/FeaturedProjects";
+import About from "../components/About";
+import HireCTA from "../components/HireCTA";
 
 export default function Home() {
-  const [hireOpen, setHireOpen] = useState(false);
-
   return (
     <>
-      <Preloader/>
-      <Navbar onHireClick={() => setHireOpen(true)} />
       <Hero />
-      <Projects />
-      <Services />
-      <Contact />
-      <HireMe isOpen={hireOpen} onClose={() => setHireOpen(false)} />
-      <Footer />
+      <FeaturedProjects />
+      <About />
+      <HireCTA />
+      
     </>
   );
 }

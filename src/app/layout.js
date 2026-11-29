@@ -1,21 +1,66 @@
-import { Playfair_Display } from 'next/font/google'
+import { Orbitron, Space_Grotesk, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
-import Maintenance from '../components/Maintenance'
-const playfair = Playfair_Display({
+import Navbar from '../components/Navbar' ; 
+import { HireProvider } from '../components/HireProvider'
+import Starfield from '../components/Starfield';
+import Footer from '../components/Footer'
+import CursorTrail from '../components/CursorTrail'
+import Maintenance from '../components/Maintenance';
+// headings: wide, spaced, "space" look
+const orbitron = Orbitron({
   subsets: ['latin'],
-  weight: ['700', '800'],
-  variable: '--font-playfair',
+  weight: ['500', '700', '900'],
+  variable: '--font-orbitron',
 })
-const isMaintenance = process.env.MAINTENANCE_MODE === 'true'
-export const metadata = {
-  title: 'Wissal Ouboujemaa',
-  description: 'Fullstack & Mobile Developer',
-}
 
+// body text: clean and modern
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  variable: '--font-space-grotesk',
+})
+
+// small labels like MISSION_LOG
+const jetbrains = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-jetbrains',
+})
+export const metadata = {
+  metadataBase: new URL('https://wiissal-portfolio.vercel.app'),
+  title: {
+    default: 'Wissal Ouboujemaa | Full-stack & Mobile Developer',
+    template: '%s | Wissal Ouboujemaa',
+  },
+  description:
+    'Full-stack & mobile developer building fast, accessible web and mobile apps with React, React Native, Next.js and Node.js.',
+  openGraph: {
+    type: 'website',
+    siteName: 'Wissal Ouboujemaa',
+    locale: 'en_US',
+    url: '/',
+  },
+  twitter: { card: 'summary_large_image' },
+}
+    const isMaintenance = process.env.MAINTENANCE_MODE === 'false'
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={playfair.variable}>
-      <body>{isMaintenance ? <Maintenance /> : children}</body>
-    </html>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={` ${orbitron.variable} ${spaceGrotesk.variable} ${jetbrains.variable}`}
+    >
+    <body>
+      {isMaintenance ? (
+          <Maintenance />
+        ) : (
+   <HireProvider>
+    <Starfield />
+    <Navbar />
+    {children}                                                       
+    <Footer />
+    <CursorTrail />
+    </HireProvider>
+        )}
+    </body>
+   </html>
   )
 }

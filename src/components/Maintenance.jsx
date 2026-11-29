@@ -1,3 +1,4 @@
+
 export default function Maintenance() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-[#0b0618] px-6 text-center text-[#e8e6f5]">

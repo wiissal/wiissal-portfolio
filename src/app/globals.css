@@ -1,20 +1,92 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@theme {
+  /* backgrounds: deep space */
+  --color-space-950: #05030d;
+  --color-space-900: #0b0618;
+  --color-space-800: #140b2e;
+  --color-space-700: #1f1245;
+
+  /* accents: planets & nebula */
+  --color-violet-glow: #7b3fe4;
+  --color-cyan-glow: #2ec4f1;
+  --color-nebula: #e0408a;
+
+  /* text */
+  --color-star: #e8e6f5;
+  --color-muted: #9b95b8;
+}
+@theme inline {
+  --font-display: var(--font-orbitron);
+  --font-sans: var(--font-space-grotesk);
+  --font-mono: var(--font-jetbrains);
 }
 
-html {
-  scroll-behavior: smooth;
+@layer base {
+  html:has(dialog[open]) {
+    overflow: hidden;
+    scroll-behavior: smooth;
+    scrollbar-color: rgba(71, 15, 168, 0.5) #05030d;
+  }
+
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-space-900 text-star antialiased;
+  }
+}
+/* animatable angle for the orbiting border */
+@property --orbit-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
 }
 
-body {
-  background-color: #ffffff;
-  color: #1a1a1a;
-  font-family: 'Inter', sans-serif;
+@keyframes orbit-spin {
+  to {
+    --orbit-angle: 360deg;
+  }
 }
-html, body {
-  overflow-x: hidden;
+
+@layer components {
+  .btn-orbit {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(var(--color-space-950), var(--color-space-950)) padding-box,
+      conic-gradient(
+          from var(--orbit-angle),
+          rgb(255 255 255 / 0.15) 0deg,
+          var(--color-cyan-glow) 60deg,
+          var(--color-violet-glow) 120deg,
+          rgb(255 255 255 / 0.15) 180deg,
+          rgb(255 255 255 / 0.15) 360deg
+        )
+        border-box;
+    animation: orbit-spin 4s linear infinite;
+  }
+
+  .btn-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.7s ease;
+  }
+  .btn-shine:hover::after {
+    transform: translateX(120%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-orbit {
+      animation: none;
+    }
+    .btn-shine::after {
+      display: none;
+    }
+  }
 }
