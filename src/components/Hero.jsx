@@ -4,6 +4,7 @@ import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTran
 import Image from "next/image";
 import Link from "next/link";
 import Planet from "./Planet";
+import CtaButton from "./ui/CtaButton";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -179,18 +180,8 @@ export default function Hero() {
           animate="show"
           className="mt-8 flex justify-center gap-3"
         >
-          <Link
-            href="/projects"
-            className="rounded-xl bg-violet-glow px-5 py-3 font-mono text-xs tracking-[0.15em] transition hover:shadow-[0_0_30px_var(--color-violet-glow)] md:px-8 md:py-3.5 md:text-sm md:tracking-[0.2em]"
-          >
-            EXPLORE_WORK
-          </Link>
-          <Link
-            href="/contact"
-            className="rounded-xl border border-star/30 bg-space-950/40 px-5 py-3 font-mono text-xs tracking-[0.15em] backdrop-blur-sm transition hover:border-cyan-glow hover:text-cyan-glow md:px-8 md:py-3.5 md:text-sm md:tracking-[0.2em]"
-          >
-            INITIATE_CONTACT
-          </Link>
+                   <CtaButton href="/projects" label="MY WORK" />
+          <CtaButton href="/contact" label="CONTACT ME" variant="secondary" />
         </motion.div>
       </motion.div>
     </section>
