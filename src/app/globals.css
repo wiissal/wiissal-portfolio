@@ -39,3 +39,54 @@
     @apply bg-space-900 text-star antialiased;
   }
 }
+/* animatable angle for the orbiting border */
+@property --orbit-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes orbit-spin {
+  to {
+    --orbit-angle: 360deg;
+  }
+}
+
+@layer components {
+  .btn-orbit {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(var(--color-space-950), var(--color-space-950)) padding-box,
+      conic-gradient(
+          from var(--orbit-angle),
+          rgb(255 255 255 / 0.15) 0deg,
+          var(--color-cyan-glow) 60deg,
+          var(--color-violet-glow) 120deg,
+          rgb(255 255 255 / 0.15) 180deg,
+          rgb(255 255 255 / 0.15) 360deg
+        )
+        border-box;
+    animation: orbit-spin 4s linear infinite;
+  }
+
+  .btn-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.7s ease;
+  }
+  .btn-shine:hover::after {
+    transform: translateX(120%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-orbit {
+      animation: none;
+    }
+    .btn-shine::after {
+      display: none;
+    }
+  }
+}
