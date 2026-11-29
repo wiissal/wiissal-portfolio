@@ -2,7 +2,7 @@ import ContactForm from "../../components/ContactForm";
 import SocialLinks from "../../components/SocialLinks";
 
 export const metadata = {
-  title: "Contact | Wissal Ouboujemaa",
+  title: "Contact",
   description: "Get in touch for jobs, freelance projects or collaborations.",
 };
 

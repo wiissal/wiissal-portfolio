@@ -2,7 +2,7 @@ import ProjectsExplorer from "../../components/ProjectsExplorer";
 import { projects, categories } from "../../data/projects";
 
 export const metadata = {
-  title: "Projects | Wissal Ouboujemaa",
+  title: "Projects ",
 };
 
 export default function ProjectsPage() {

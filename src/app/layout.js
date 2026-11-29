@@ -27,8 +27,20 @@ const jetbrains = JetBrains_Mono({
 })
 
 export const metadata = {
-  title: 'Wissal Ouboujemaa',
-  description: 'Fullstack & Mobile Developer',
+  metadataBase: new URL('https://wiissal-portfolio.vercel.app'),
+  title: {
+    default: 'Wissal Ouboujemaa | Full-stack & Mobile Developer',
+    template: '%s | Wissal Ouboujemaa',
+  },
+  description:
+    'Full-stack & mobile developer building fast, accessible web and mobile apps with React, React Native, Next.js and Node.js.',
+  openGraph: {
+    type: 'website',
+    siteName: 'Wissal Ouboujemaa',
+    locale: 'en_US',
+    url: '/',
+  },
+  twitter: { card: 'summary_large_image' },
 }
 
 export default function RootLayout({ children }) {

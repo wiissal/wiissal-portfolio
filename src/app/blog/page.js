@@ -4,7 +4,7 @@ import { getAllPosts } from "../../lib/blog";
 import SocialLinks from "../../components/SocialLinks";
 
 export const metadata = {
-  title: "Blog | Wissal Ouboujemaa",
+  title: "Blog ",
   description: "Notes on building web and mobile apps: decisions, bugs and lessons learned.",
 };
 
