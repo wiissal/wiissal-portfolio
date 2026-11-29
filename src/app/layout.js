@@ -5,8 +5,7 @@ import { HireProvider } from '../components/HireProvider'
 import Starfield from '../components/Starfield';
 import Footer from '../components/Footer'
 import CursorTrail from '../components/CursorTrail'
-                                               
-
+import Maintenance from '../components/Maintenance';
 // headings: wide, spaced, "space" look
 const orbitron = Orbitron({
   subsets: ['latin'],
@@ -25,7 +24,6 @@ const jetbrains = JetBrains_Mono({
   subsets: ['latin'],
   variable: '--font-jetbrains',
 })
-
 export const metadata = {
   metadataBase: new URL('https://wiissal-portfolio.vercel.app'),
   title: {
@@ -42,7 +40,7 @@ export const metadata = {
   },
   twitter: { card: 'summary_large_image' },
 }
-
+    const isMaintenance = process.env.MAINTENANCE_MODE === 'false'
 export default function RootLayout({ children }) {
   return (
     <html
@@ -51,6 +49,9 @@ export default function RootLayout({ children }) {
       className={` ${orbitron.variable} ${spaceGrotesk.variable} ${jetbrains.variable}`}
     >
     <body>
+      {isMaintenance ? (
+          <Maintenance />
+        ) : (
    <HireProvider>
     <Starfield />
     <Navbar />
@@ -58,6 +59,7 @@ export default function RootLayout({ children }) {
     <Footer />
     <CursorTrail />
     </HireProvider>
+        )}
     </body>
    </html>
   )
