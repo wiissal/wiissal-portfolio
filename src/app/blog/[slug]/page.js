@@ -12,7 +12,7 @@ export async function generateMetadata({ params }) {
   const post = await getPost(slug);
   if (!post) return { title: "Article not found" };
   return {
-    title: `${post.title} | Wissal Ouboujemaa`,
+    title: `${post.title} `,
     description: post.summary,
     openGraph: { title: post.title, description: post.summary, type: "article", publishedTime: post.date },
   };
